@@ -191,6 +191,25 @@ const suporteData = {
 };
 
 // ==========================================
+// DADOS: Detalhamento dos Beneficiários (Cadeia de Valor)
+// Cada chave corresponde ao atributo data-beneficiario dos cards em cadeiaValorData.interessados
+// ==========================================
+const beneficiariosData = {
+    municipios: {
+        title: "MUNICÍPIOS CONSORCIADOS",
+        description: "Os municípios consorciados são os entes federativos que integram e sustentam o consórcio público, atuando de forma associada para superar desafios comuns em escala regional. Por meio da atuação consorciada, ampliam sua capacidade técnica, operacional e financeira, obtendo ganhos de escala, redução de custos e maior eficiência na execução de obras, serviços e políticas públicas locais."
+    },
+    sociedade: {
+        title: "SOCIEDADE",
+        description: "A sociedade representa o conjunto dos cidadãos e comunidades beneficiadas diretamente pelas entregas realizadas pelo consórcio nos territórios. O foco da atuação consorciada está na melhoria contínua da qualidade de vida, na ampliação do acesso a serviços públicos essenciais, no fortalecimento econômico local e na promoção do desenvolvimento sustentável e inclusivo."
+    },
+    governo: {
+        title: "GOVERNO DO ESTADO",
+        description: "O Governo do Estado atua como parceiro estratégico na formulação, financiamento e articulação de políticas públicas regionalizadas junto aos consórcios multifinalitários. A cooperação entre o Estado e os consórcios potencializa a descentralização de investimentos, garante maior capilaridade às ações governamentais e fortalece a governança territorial em toda a Bahia."
+    }
+};
+
+// ==========================================
 // DADOS: Cadeia de Valor 
 // ==========================================
 const cadeiaValorData = {
@@ -239,9 +258,9 @@ const cadeiaValorData = {
         title: "BENEFICIÁRIOS",
         content: `
             <div class="cv-modern-grid">
-                <div class="cv-modern-card" tabindex="0"><div class="cv-modern-icon">${svgIcons.build}</div><div class="cv-modern-title">Municípios Consorciados</div></div>
-                <div class="cv-modern-card" tabindex="0"><div class="cv-modern-icon">${svgIcons.people}</div><div class="cv-modern-title">Sociedade</div></div>
-                <div class="cv-modern-card" tabindex="0"><div class="cv-modern-icon">${svgIcons.shield}</div><div class="cv-modern-title">Governo do Estado</div></div>
+                <div class="cv-modern-card beneficiario-card-trigger" tabindex="0" role="button" data-beneficiario="municipios" aria-label="Ver detalhes sobre Municípios Consorciados"><div class="cv-modern-icon">${svgIcons.build}</div><div class="cv-modern-title">Municípios Consorciados</div></div>
+                <div class="cv-modern-card beneficiario-card-trigger" tabindex="0" role="button" data-beneficiario="sociedade" aria-label="Ver detalhes sobre Sociedade"><div class="cv-modern-icon">${svgIcons.people}</div><div class="cv-modern-title">Sociedade</div></div>
+                <div class="cv-modern-card beneficiario-card-trigger" tabindex="0" role="button" data-beneficiario="governo" aria-label="Ver detalhes sobre Governo do Estado"><div class="cv-modern-icon">${svgIcons.shield}</div><div class="cv-modern-title">Governo do Estado</div></div>
             </div>`
     }
 };
@@ -423,6 +442,10 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeAccessibility();
 });
 
+/**
+ * Compacta o cabeçalho institucional (#main-header) ao rolar a página
+ * além de 100px, recolhendo a faixa "Apoio Técnico" e mantendo o título fixo.
+ */
 function initializeHeaderScroll() {
     const header = document.getElementById('main-header');
     window.addEventListener('scroll', () => {
@@ -434,6 +457,11 @@ function initializeHeaderScroll() {
     });
 }
 
+/**
+ * Configura a navegação suave do menu principal.
+ * Para #alinhamento (Introdução), rola ao topo da página; para as demais seções,
+ * calcula a posição exata do <h2> já considerando a altura do cabeçalho compacto.
+ */
 function initializeNavigation() {
     const navLinks = document.querySelectorAll('.nav-links-top a, .nav-links a');
     navLinks.forEach(link => {
@@ -490,6 +518,11 @@ function initializeNavigation() {
     });
 }
 
+/**
+ * Controla toda a lógica de abertura, navegação interna, aprisionamento de foco
+ * (Focus Trap) e retorno de foco do modal genérico (#generic-modal), utilizando
+ * delegação de eventos para suportar conteúdo injetado dinamicamente.
+ */
 function initializeModals() {
     const modal = document.getElementById('generic-modal');
     const closeBtn = document.querySelector('.close');
@@ -653,6 +686,32 @@ function initializeModals() {
                 <p style="font-size: 1.1rem; text-align: justify;">${sup.description}</p>
             `;
             document.getElementById('btn-voltar-suporte').focus();
+        }
+    }
+
+    /**
+     * Exibe os detalhes de um beneficiário da Cadeia de Valor no modal genérico.
+     * @param {string} key - Chave em `beneficiariosData` ('municipios' | 'sociedade' | 'governo').
+     */
+    function openBeneficiarioDetails(key) {
+        if (beneficiariosData[key]) {
+            const ben = beneficiariosData[key];
+            const backBtnHtml = `
+                <button id="btn-voltar-beneficiarios" class="btn-voltar-moderno" aria-label="Voltar para Beneficiários">
+                    <span class="icon-circle-voltar" aria-hidden="true">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                    </span>
+                    <span class="texto-voltar">Voltar para Beneficiários</span>
+                </button>
+            `;
+
+            modalContent.classList.remove('cv-modal-wide');
+            modalTitle.textContent = ben.title;
+            modalBody.innerHTML = `
+                ${backBtnHtml}
+                <p style="font-size: 1.1rem; text-align: justify;">${ben.description}</p>
+            `;
+            document.getElementById('btn-voltar-beneficiarios').focus();
         }
     }
 
@@ -822,7 +881,7 @@ function initializeModals() {
 
     modalBody.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
-            const trigger = e.target.closest('.cv-card-trigger, .inner-card-trigger, .suporte-card-trigger, .ind-card-trigger, .ind-est-card-trigger');
+            const trigger = e.target.closest('.cv-card-trigger, .inner-card-trigger, .suporte-card-trigger, .beneficiario-card-trigger, .ind-card-trigger, .ind-est-card-trigger');
             if (trigger) {
                 e.preventDefault();
                 trigger.click();
@@ -892,6 +951,19 @@ function initializeModals() {
         // 7C. Cadeia de Valor - Botão Voltar do Detalhe para Sub-Grupo Suporte
         if (e.target.closest('#btn-voltar-suporte')) {
             openCadeiaValorSubModal('suporte');
+            return;
+        }
+
+        // 7D. Cadeia de Valor - Abrir Detalhe de Beneficiários
+        const beneficiarioCardTrigger = e.target.closest('.beneficiario-card-trigger');
+        if (beneficiarioCardTrigger) {
+            openBeneficiarioDetails(beneficiarioCardTrigger.getAttribute('data-beneficiario'));
+            return;
+        }
+
+        // 7E. Cadeia de Valor - Botão Voltar do Detalhe para Sub-Grupo Beneficiários
+        if (e.target.closest('#btn-voltar-beneficiarios')) {
+            openCadeiaValorSubModal('interessados');
             return;
         }
 

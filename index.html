@@ -9,11 +9,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261118-01">
-    <link rel="stylesheet" href="css/acessibilidade.css?v=20261116-05">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-01">
+    <link rel="stylesheet" href="css/acessibilidade.css?v=20261201-01">
 </head>
 <body>
+    <!-- Link de salto direto ao conteúdo principal (eMAG / WCAG 2.2 SC 2.4.1) -->
     <a class="skip-link" href="#conteudo-principal" accesskey="1">Pular para o conteúdo principal (Alt + 1)</a>
+
+    <!-- 1. Banner Superior Azul: Acessibilidade, Fonte, Contraste, LAI, Privacidade e Redes Sociais -->
     <div class="banner-topo top-header" role="region" aria-label="Barra de acessibilidade e redes sociais">
         <div class="top-header__content container banner-topo__conteudo">
             <div class="region region-header">
@@ -64,6 +67,7 @@
         </div>
     </div>
 
+    <!-- 2. Faixa Institucional: Logotipo ba.gov.br + Menu de Navegação Principal -->
     <div class="cabecalho-gov">
         <nav class="navbar navbar-expand-lg header-multi-site-navbar">
             <div class="container justify-content-start align-items-sm-start">
@@ -122,7 +126,7 @@
                             </a>
                             <span class="logo-text">SECRETARIA DO<br>PLANEJAMENTO</span>
                             <span class="logo-pipe" aria-hidden="true">|</span>
-                            <span class="logo-text">COORDENAÇÃO DOS<br>CONSÓRCIOS PÚBLICOS</span>
+                            <span class="logo-text">GABINETE DO GOVERNADOR<br>(GABGOV)</span>
                             <span class="logo-pipe" aria-hidden="true">|</span>
                             <a href="https://www.fecbahia.org.br/" target="_blank" rel="noopener noreferrer" aria-label="Acessar o site da FECBAHIA">
                                 <img src="imagens/fecbahia.png" alt="FECBAHIA" class="logo-fec">
@@ -303,7 +307,8 @@
         new window.VLibras.Widget('https://vlibras.gov.br/app');
     </script>
     
-    <script src="js/acessibilidade.js?v=20261116-05"></script>
-    <script src="js/script.js?v=20261116-05"></script>
+    <!-- Scripts de Acessibilidade (menu flutuante) e Lógica Principal (modais/navegação) -->
+    <script src="js/acessibilidade.js?v=20261201-01"></script>
+    <script src="js/script.js?v=20261201-01"></script>
 </body>
 </html>
